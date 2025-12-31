@@ -1,21 +1,27 @@
 import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
-import { ValidationPipe } from '@nestjs/common';
+import { I18nValidationPipe } from 'nestjs-i18n';
+import { CustomResponseExceptionFilter } from './filters/custom-response-exception.filter';
+import { CustomResponseInterceptor } from './interceptors/custom-response.interceptor';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
 
   app.useGlobalPipes(
-    new ValidationPipe({
+    new I18nValidationPipe({
       whitelist: true,            // ลบ field ที่ไม่ได้อยู่ใน DTO
       // forbidNonWhitelisted: true, // throw error ถ้ามี field แปลก
       transform: true,            // auto transform payload → DTO
       transformOptions: {
-        // enableImplicitConversion: true, // string → number / boolean
+        // enableImplicitConversion: true, // string → number / booleany
       },
     }),
   );
+
+  app.useGlobalFilters(new CustomResponseExceptionFilter());
+  app.useGlobalInterceptors(new CustomResponseInterceptor())
+
   const config = new DocumentBuilder()
     .setTitle('Group Reviewer API')
     .setDescription('')

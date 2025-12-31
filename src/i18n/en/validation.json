@@ -1,0 +1,5 @@
+{
+    "IS_EMAIL": "Email address is invalid",
+    "IS_NOT_EMPTY": "This field is required",
+    "MIN_LENGTH": "Minimum length is {min}"
+}
