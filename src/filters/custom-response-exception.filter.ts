@@ -1,21 +1,37 @@
-import { ArgumentsHost, Catch } from "@nestjs/common";
+import { ArgumentsHost, Catch, HttpException } from "@nestjs/common";
 import { I18nContext, I18nValidationException, I18nValidationExceptionFilter } from "nestjs-i18n";
-import { CustomApiResponseDto } from "../dtos/api-response.dto";
+import { ApiResponseType, CustomApiResponseDto } from "../dtos/api-response.dto";
 import { Response } from "express";
 import { ValidationError } from "class-validator";
-import { error } from "console";
+import { CustomException } from "src/exceptions/custom.exception";
 
-@Catch(I18nValidationException) // ดักจับเฉพาะ Validation Error ของ i18n
+@Catch()
 export class CustomResponseExceptionFilter extends I18nValidationExceptionFilter {
-    override catch(exception: I18nValidationException, host: ArgumentsHost): any {
+    override catch(exception: any, host: ArgumentsHost): any {
         const i18n = I18nContext.current(host);
         const ctx = host.switchToHttp();
         const response = ctx.getResponse<Response>();
         const errors = exception.errors;
 
-        const formattedErrors = this.formatErrors(errors, i18n)
+        if (exception instanceof Error) {
+            console.log(exception)
+            const _customApiResponseDto = new CustomApiResponseDto({ statusCode: '000500', i18nContext: i18n })
+            const apiResponse = _customApiResponseDto.getResponse()
+            return response.status(500).json(apiResponse);
+        }
+
         const status = exception.getStatus();
-        const _customApiResponseDto = new CustomApiResponseDto({ errorDetails: formattedErrors, i18nContext: i18n })
+        let apiResponseType: Partial<ApiResponseType> = {}
+        if (exception instanceof I18nValidationException) {
+            apiResponseType.errorDetails = this.formatErrors(errors, i18n)
+            apiResponseType.statusCode = '000400'
+        } else if (exception instanceof HttpException) {
+            const resException = exception.getResponse() as CustomException;
+            apiResponseType.statusCode = resException?.message || resException.errorCode
+            apiResponseType.errorDetails = resException?.errorDetails || []
+            apiResponseType.prefixI18n = resException?.prefixI18n || undefined
+        }
+        const _customApiResponseDto = new CustomApiResponseDto({ ...apiResponseType, i18nContext: i18n })
         const apiResponse = _customApiResponseDto.getResponse()
         return response.status(status).json(apiResponse);
 

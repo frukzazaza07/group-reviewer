@@ -9,6 +9,7 @@ export interface ApiResponseType<TData = any, TError = any> {
     data: TData | null;
     errorDetails: TError | null;
     i18nContext?: I18nContext
+    prefixI18n?: string
 }
 
 export class CustomApiResponseDto<TData = any, TError = any> implements ApiResponseType {
@@ -27,7 +28,7 @@ export class CustomApiResponseDto<TData = any, TError = any> implements ApiRespo
 
     constructor(payload?: Partial<ApiResponseType<TData, TError>>) {
         const code = payload?.statusCode || '000001';
-        const responseData = this.getResponseByStatusCode(code, payload?.i18nContext);
+        const responseData = this.getResponseByStatusCode(code, payload?.i18nContext, payload?.prefixI18n);
         Object.assign(this, {
             ...responseData,
             data: payload?.data ?? null,
@@ -46,8 +47,8 @@ export class CustomApiResponseDto<TData = any, TError = any> implements ApiRespo
         }
     }
 
-    protected getResponseByStatusCode(code: string, i18nContext?: I18nContext) {
-        const responseMessage = i18nContext ? i18nContext.t(`master-message.${code}`) : code
+    protected getResponseByStatusCode(code: string, i18nContext?: I18nContext, prefixI18n: string | undefined = 'master-message') {
+        const responseMessage = i18nContext ? i18nContext.t(`${prefixI18n}.${code}`) : code
         const response: Record<string, any> = {
             '000001': {
                 httpStatus: 200,
@@ -55,14 +56,26 @@ export class CustomApiResponseDto<TData = any, TError = any> implements ApiRespo
                 statusCode: '000001',
                 message: responseMessage,
             },
-            '000050': {
+            '000400': {
+                httpStatus: 400,
+                status: 400,
+                statusCode: '000400',
+                message: responseMessage,
+            },
+            '000401': {
+                httpStatus: 401,
+                status: 401,
+                statusCode: '000401',
+                message: responseMessage,
+            },
+            '000500': {
                 httpStatus: 500,
                 status: 500,
-                statusCode: '000050',
+                statusCode: '000500',
                 message: responseMessage,
             }
         };
 
-        return response[code] || response['000050'];
+        return response[code] || response['000500'];
     }
 }

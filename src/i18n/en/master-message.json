@@ -1,4 +1,6 @@
 {
     "000001": "Successfully",
-    "000050": "Internal Server Error"
+    "000400": "Bad Request",
+    "000401": "Invalid credentials",
+    "000500": "Internal Server Error"
 }

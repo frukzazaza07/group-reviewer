@@ -6,7 +6,7 @@
 
 generator client {
   provider = "prisma-client"
-  output   = "../generated/prisma"
+  output   = "../src/generated/prisma"
   moduleFormat    = "cjs"
 }
 
@@ -14,6 +14,11 @@ datasource db {
   provider = "postgresql"
 }
 
+enum UserRole {
+  USER
+  ADMIN
+  GUEST
+}
 
 model User {
   id        String   @id @default(uuid())
@@ -25,5 +30,5 @@ model User {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt      // อัปเดต timestamp อัตโนมัติเมื่อแก้ไข
   isActive  Boolean  @default(true)
-  role      String   @default("user")
+  role      UserRole[] @default([USER])
 }

@@ -1,10 +1,17 @@
 import { ApiProperty } from "@nestjs/swagger";
-import { IsBoolean, IsEmail, IsNotEmpty, IsString, MinLength } from "class-validator";
+import { IsBoolean, IsEmail, IsEnum, IsNotEmpty, IsOptional, IsString, MinLength, ValidateNested } from "class-validator";
 import { i18nValidationMessage } from "nestjs-i18n";
-import { CustomApiResponseDto } from "./api-response.dto";
-import { Prisma } from "src/generated/prisma/client";
+
+export enum UserRole {
+    ADMIN = "ADMIN",
+    USER = "USER",
+    GUEST = 'GUEST',
+}
 
 export class UserDto {
+    @ApiProperty({ readOnly: true })
+    id: string;
+
     @IsNotEmpty()
     @IsString()
     @ApiProperty()
@@ -20,8 +27,9 @@ export class UserDto {
     @ApiProperty()
     password: string;
 
+    @IsOptional()
     @IsBoolean()
-    @ApiProperty()
+    @ApiProperty({ readOnly: true })
     isActive: boolean;
 
     @IsNotEmpty()
@@ -34,4 +42,13 @@ export class UserDto {
     @ApiProperty()
     lastname: string;
 
+    @IsOptional()
+    @ApiProperty({
+        readOnly: true,
+        enum: UserRole,
+        isArray: true,
+        example: [UserRole.USER]
+    })
+    @IsEnum(UserRole, { each: true })
+    role: UserRole[];
 }

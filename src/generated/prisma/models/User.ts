@@ -34,7 +34,6 @@ export type UserMinAggregateOutputType = {
   createdAt: Date | null
   updatedAt: Date | null
   isActive: boolean | null
-  role: string | null
 }
 
 export type UserMaxAggregateOutputType = {
@@ -47,7 +46,6 @@ export type UserMaxAggregateOutputType = {
   createdAt: Date | null
   updatedAt: Date | null
   isActive: boolean | null
-  role: string | null
 }
 
 export type UserCountAggregateOutputType = {
@@ -75,7 +73,6 @@ export type UserMinAggregateInputType = {
   createdAt?: true
   updatedAt?: true
   isActive?: true
-  role?: true
 }
 
 export type UserMaxAggregateInputType = {
@@ -88,7 +85,6 @@ export type UserMaxAggregateInputType = {
   createdAt?: true
   updatedAt?: true
   isActive?: true
-  role?: true
 }
 
 export type UserCountAggregateInputType = {
@@ -187,7 +183,7 @@ export type UserGroupByOutputType = {
   createdAt: Date
   updatedAt: Date
   isActive: boolean
-  role: string
+  role: $Enums.UserRole[]
   _count: UserCountAggregateOutputType | null
   _min: UserMinAggregateOutputType | null
   _max: UserMaxAggregateOutputType | null
@@ -221,7 +217,7 @@ export type UserWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
   isActive?: Prisma.BoolFilter<"User"> | boolean
-  role?: Prisma.StringFilter<"User"> | string
+  role?: Prisma.EnumUserRoleNullableListFilter<"User">
 }
 
 export type UserOrderByWithRelationInput = {
@@ -250,7 +246,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
   isActive?: Prisma.BoolFilter<"User"> | boolean
-  role?: Prisma.StringFilter<"User"> | string
+  role?: Prisma.EnumUserRoleNullableListFilter<"User">
 }, "id" | "username" | "email">
 
 export type UserOrderByWithAggregationInput = {
@@ -282,7 +278,7 @@ export type UserScalarWhereWithAggregatesInput = {
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"User"> | Date | string
   isActive?: Prisma.BoolWithAggregatesFilter<"User"> | boolean
-  role?: Prisma.StringWithAggregatesFilter<"User"> | string
+  role?: Prisma.EnumUserRoleNullableListFilter<"User">
 }
 
 export type UserCreateInput = {
@@ -295,7 +291,7 @@ export type UserCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   isActive?: boolean
-  role?: string
+  role?: Prisma.UserCreateroleInput | $Enums.UserRole[]
 }
 
 export type UserUncheckedCreateInput = {
@@ -308,7 +304,7 @@ export type UserUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   isActive?: boolean
-  role?: string
+  role?: Prisma.UserCreateroleInput | $Enums.UserRole[]
 }
 
 export type UserUpdateInput = {
@@ -321,7 +317,7 @@ export type UserUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  role?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.UserUpdateroleInput | $Enums.UserRole[]
 }
 
 export type UserUncheckedUpdateInput = {
@@ -334,7 +330,7 @@ export type UserUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  role?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.UserUpdateroleInput | $Enums.UserRole[]
 }
 
 export type UserCreateManyInput = {
@@ -347,7 +343,7 @@ export type UserCreateManyInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   isActive?: boolean
-  role?: string
+  role?: Prisma.UserCreateroleInput | $Enums.UserRole[]
 }
 
 export type UserUpdateManyMutationInput = {
@@ -360,7 +356,7 @@ export type UserUpdateManyMutationInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  role?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.UserUpdateroleInput | $Enums.UserRole[]
 }
 
 export type UserUncheckedUpdateManyInput = {
@@ -373,7 +369,15 @@ export type UserUncheckedUpdateManyInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
-  role?: Prisma.StringFieldUpdateOperationsInput | string
+  role?: Prisma.UserUpdateroleInput | $Enums.UserRole[]
+}
+
+export type EnumUserRoleNullableListFilter<$PrismaModel = never> = {
+  equals?: $Enums.UserRole[] | Prisma.ListEnumUserRoleFieldRefInput<$PrismaModel> | null
+  has?: $Enums.UserRole | Prisma.EnumUserRoleFieldRefInput<$PrismaModel> | null
+  hasEvery?: $Enums.UserRole[] | Prisma.ListEnumUserRoleFieldRefInput<$PrismaModel>
+  hasSome?: $Enums.UserRole[] | Prisma.ListEnumUserRoleFieldRefInput<$PrismaModel>
+  isEmpty?: boolean
 }
 
 export type UserCountOrderByAggregateInput = {
@@ -399,7 +403,6 @@ export type UserMaxOrderByAggregateInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
-  role?: Prisma.SortOrder
 }
 
 export type UserMinOrderByAggregateInput = {
@@ -412,7 +415,10 @@ export type UserMinOrderByAggregateInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
-  role?: Prisma.SortOrder
+}
+
+export type UserCreateroleInput = {
+  set: $Enums.UserRole[]
 }
 
 export type StringFieldUpdateOperationsInput = {
@@ -425,6 +431,11 @@ export type DateTimeFieldUpdateOperationsInput = {
 
 export type BoolFieldUpdateOperationsInput = {
   set?: boolean
+}
+
+export type UserUpdateroleInput = {
+  set?: $Enums.UserRole[]
+  push?: $Enums.UserRole | $Enums.UserRole[]
 }
 
 
@@ -496,7 +507,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     createdAt: Date
     updatedAt: Date
     isActive: boolean
-    role: string
+    role: $Enums.UserRole[]
   }, ExtArgs["result"]["user"]>
   composites: {}
 }
@@ -929,7 +940,7 @@ export interface UserFieldRefs {
   readonly createdAt: Prisma.FieldRef<"User", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"User", 'DateTime'>
   readonly isActive: Prisma.FieldRef<"User", 'Boolean'>
-  readonly role: Prisma.FieldRef<"User", 'String'>
+  readonly role: Prisma.FieldRef<"User", 'UserRole[]'>
 }
     
 

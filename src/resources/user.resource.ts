@@ -43,6 +43,10 @@ export class UserResource extends MasterResource {
 }
 
 export class UserResponseDto extends CustomApiResponseDto<UserResource> {
-    @ApiProperty({ type: () => UserResource, isArray: true })
+    @ApiProperty({ type: () => UserResource })
     declare data: UserResource
+}
+export class UsersResponseDto extends CustomApiResponseDto<UserResource[]> {
+    @ApiProperty({ type: () => UserResource, isArray: true })
+    declare data: UserResource[]
 }
