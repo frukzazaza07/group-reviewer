@@ -2,12 +2,19 @@ import { Global, Module } from '@nestjs/common';
 import { AuthModule } from './frontoffice/auth/auth.module';
 import { DatabaseModule } from './database/database.module';
 import { ConfigModule } from '@nestjs/config';
-import { AcceptLanguageResolver, CookieResolver, HeaderResolver, I18nJsonLoader, I18nModule, QueryResolver } from 'nestjs-i18n';
+import {
+  AcceptLanguageResolver,
+  CookieResolver,
+  HeaderResolver,
+  I18nJsonLoader,
+  I18nModule,
+  QueryResolver,
+} from 'nestjs-i18n';
 import { UserModule } from './services/user/user.module';
 import * as path from 'path';
 import masterConfig from './configs/master.config';
 
-console.log(path.join(__dirname, '/i18n/'))
+console.log(path.join(__dirname, '/i18n/'));
 @Module({
   imports: [
     AuthModule,
@@ -21,7 +28,7 @@ console.log(path.join(__dirname, '/i18n/'))
       fallbacks: {
         'en-*': 'en',
         'th-*': 'th',
-        'th': 'th',
+        th: 'th',
       },
       loader: I18nJsonLoader,
       loaderOptions: {
@@ -29,8 +36,8 @@ console.log(path.join(__dirname, '/i18n/'))
         watch: true,
       },
       resolvers: [
-        new QueryResolver(["lang", "l"]),
-        new HeaderResolver(["x-custom-lang"]),
+        new QueryResolver(['lang', 'l']),
+        new HeaderResolver(['x-custom-lang']),
         new CookieResolver(),
         AcceptLanguageResolver,
       ],
@@ -39,6 +46,6 @@ console.log(path.join(__dirname, '/i18n/'))
   ],
   controllers: [],
   providers: [],
-  exports: []
+  exports: [],
 })
-export class AppModule { }
+export class AppModule {}

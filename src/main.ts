@@ -10,9 +10,9 @@ async function bootstrap() {
 
   app.useGlobalPipes(
     new I18nValidationPipe({
-      whitelist: true,            // ลบ field ที่ไม่ได้อยู่ใน DTO
+      whitelist: true, // ลบ field ที่ไม่ได้อยู่ใน DTO
       // forbidNonWhitelisted: true, // throw error ถ้ามี field แปลก
-      transform: true,            // auto transform payload → DTO
+      transform: true, // auto transform payload → DTO
       transformOptions: {
         // enableImplicitConversion: true, // string → number / booleany
       },
@@ -20,13 +20,24 @@ async function bootstrap() {
   );
 
   app.useGlobalFilters(new CustomResponseExceptionFilter());
-  app.useGlobalInterceptors(new CustomResponseInterceptor())
+  app.useGlobalInterceptors(new CustomResponseInterceptor());
 
   const config = new DocumentBuilder()
     .setTitle('Group Reviewer API')
     .setDescription('')
     .setVersion('1.0')
     .addTag('Group Reviewer')
+    .addBearerAuth(
+      {
+        type: 'http',
+        scheme: 'bearer',
+        bearerFormat: 'JWT',
+        name: 'JWT',
+        description: 'Enter JWT token',
+        in: 'header',
+      },
+      'accessToken',
+    )
     .build();
   const documentFactory = () => SwaggerModule.createDocument(app, config);
   SwaggerModule.setup('api', app, documentFactory);
